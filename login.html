@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Habit Economy</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#d2faff",
+                        "inverse-surface": "#001205",
+                        "tertiary-dim": "#005960",
+                        "on-surface": "#0d361c",
+                        "on-primary-fixed": "#004b0a",
+                        "primary-dim": "#005d0f",
+                        "tertiary": "#00666e",
+                        "surface-dim": "#a2e4af",
+                        "surface": "#deffe1",
+                        "surface-container-high": "#b6f0c1",
+                        "tertiary-container": "#0deafc",
+                        "primary": "#006b13",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#deffe1",
+                        "surface-variant": "#adebb9",
+                        "surface-container": "#bff5c8",
+                        "error": "#b02500",
+                        "on-primary": "#d2ffc6",
+                        "primary-fixed": "#7ffd78",
+                        "on-error": "#ffefec",
+                        "primary-container": "#7ffd78",
+                        "on-background": "#0d361c",
+                        "error-container": "#f95630",
+                        "secondary-fixed": "#89faa9",
+                        "error-dim": "#b92902",
+                        "secondary-container": "#89faa9",
+                        "on-secondary-container": "#005f2f",
+                        "secondary-dim": "#005c2e",
+                        "outline": "#578060",
+                        "on-primary-fixed-variant": "#006b13",
+                        "on-tertiary-fixed": "#003d42",
+                        "surface-tint": "#006b13",
+                        "inverse-on-surface": "#7ca784",
+                        "tertiary-fixed-dim": "#00dbec",
+                        "on-secondary": "#cdffd4",
+                        "outline-variant": "#8cb794",
+                        "on-surface-variant": "#3c6446",
+                        "tertiary-fixed": "#0deafc",
+                        "on-secondary-fixed-variant": "#006a35",
+                        "surface-container-highest": "#adebb9",
+                        "surface-container-low": "#cbfdd2",
+                        "secondary-fixed-dim": "#7beb9c",
+                        "secondary": "#006a35",
+                        "on-secondary-fixed": "#004a23",
+                        "inverse-primary": "#7ffd78",
+                        "on-error-container": "#520c00",
+                        "on-primary-container": "#006010",
+                        "on-tertiary-fixed-variant": "#005c63",
+                        "on-tertiary-container": "#005158",
+                        "surface-bright": "#deffe1",
+                        "primary-fixed-dim": "#71ee6c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #deffe1;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+<!-- TopNavBar Shared Component -->
+<!-- PER PROTOCOL: Shell visibility suppression logic for "Login" page:
+         The user requested TopNavBar, but the "Shell Visibility & Relevance" rule states 
+         to exclude the shell if the page intent is Linear/Transactional: Login.
+         However, the user EXPLICITLY requested the TopNavBar as Key Section 1. 
+         I will render a simplified version of the navbar as per typical login flow best practices 
+         while maintaining JSON identity. -->
+<nav class="bg-white dark:bg-zinc-900 w-full top-0 border-b border-zinc-200 dark:border-zinc-800 shadow-sm sticky z-50">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto font-['Manrope'] antialiased">
+<div class="text-2xl font-bold text-green-600 dark:text-green-400">Habit Economy</div>
+<div class="flex items-center gap-6">
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-green-500 transition-colors" href="#">Pricing</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-green-500 transition-colors" href="#">About</a>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-semibold active:opacity-80 transition-all">Sign Up</button>
+</div>
+</div>
+</nav>
+<main class="min-h-[calc(100vh-160px)] flex flex-col items-center justify-center px-4 py-12">
+<!-- Login Form Section -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-lg border border-outline-variant shadow-xl p-8 md:p-10">
+<div class="text-center mb-8">
+<h1 class="font-headline text-3xl font-extrabold text-on-surface tracking-tight mb-2">Welcome Back</h1>
+<p class="text-on-surface-variant font-medium">Log in to continue your habit-building journey.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface" for="email">Email Address</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container-low border border-outline rounded focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-outline-variant" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-outline pointer-events-none" data-icon="mail">mail</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between">
+<label class="block text-sm font-semibold text-on-surface" for="password">Password</label>
+<a class="text-sm font-medium text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container-low border border-outline rounded focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-outline pointer-events-none" data-icon="lock">lock</span>
+</div>
+</div>
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-surface-container-low border-outline rounded focus:ring-primary" id="remember" type="checkbox"/>
+<label class="ml-2 text-sm font-medium text-on-surface-variant" for="remember">Remember me</label>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-lg shadow-lg hover:shadow-primary/20 active:scale-[0.98] transition-all flex justify-center items-center gap-2" type="submit">
+                    Sign In
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-4 bg-surface-container-lowest text-outline font-medium">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 border border-outline rounded-lg bg-surface hover:bg-surface-container transition-colors">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12.48 10.92v3.28h7.84c-.24 1.84-.908 3.162-1.908 4.056-1.227 1.227-3.138 2.526-7.164 2.526-6.242 0-11.136-5.024-11.136-11.265s4.894-11.265 11.136-11.265c3.374 0 5.842 1.334 7.616 2.99l2.308-2.308C19.162.88 16.142 0 12.48 0 5.7 0 0 5.38 0 12s5.7 12 12.48 12c3.662 0 6.422-1.206 8.568-3.412 2.216-2.216 2.91-5.324 2.91-7.854 0-.766-.066-1.48-.188-2.12H12.48z"></path>
+</svg>
+<span class="text-sm font-semibold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 border border-outline rounded-lg bg-surface hover:bg-surface-container transition-colors">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+</svg>
+<span class="text-sm font-semibold">GitHub</span>
+</button>
+</div>
+</div>
+<p class="mt-8 text-on-surface-variant font-medium">
+            Don't have an account? 
+            <a class="text-primary font-bold hover:underline ml-1" href="#">Sign Up</a>
+</p>
+</main>
+<!-- Footer Shared Component -->
+<footer class="bg-zinc-50 dark:bg-zinc-950 w-full border-t border-zinc-200 dark:border-zinc-800 font-['Inter'] text-sm">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full gap-4 max-w-7xl mx-auto">
+<div class="text-lg font-bold text-zinc-800 dark:text-zinc-200">Habit Economy</div>
+<div class="flex gap-6 items-center">
+<span class="text-zinc-500 dark:text-zinc-500 cursor-pointer hover:underline hover:text-green-600">Privacy Policy</span>
+<span class="text-zinc-500 dark:text-zinc-500 cursor-pointer hover:underline hover:text-green-600">Terms of Service</span>
+<span class="text-zinc-500 dark:text-zinc-500 cursor-pointer hover:underline hover:text-green-600">Help Center</span>
+</div>
+<div class="text-zinc-500 dark:text-zinc-500">© 2024 Habit Economy. All rights reserved.</div>
+</div>
+</footer>
+<!-- Decorative Canvas Elements (Asymmetric Layout Hint) -->
+<div class="fixed top-20 right-0 -z-10 opacity-20 pointer-events-none overflow-hidden">
+<svg fill="none" height="400" viewbox="0 0 400 400" width="400" xmlns="http://www.w3.org/2000/svg">
+<rect height="300" rx="40" stroke="#019920" stroke-width="2" width="300" x="100" y="50"></rect>
+<circle cx="250" cy="200" r="120" stroke="#0deafc" stroke-dasharray="10 10" stroke-width="2"></circle>
+<path d="M50 350L350 50" opacity="0.5" stroke="#098f4b" stroke-width="2"></path>
+</svg>
+</div>
+<div class="fixed bottom-0 left-0 -z-10 opacity-10 pointer-events-none">
+<div class="w-96 h-96 bg-primary-container rounded-full blur-3xl"></div>
+</div>
+</body></html>

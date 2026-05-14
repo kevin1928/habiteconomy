@@ -1,0 +1,78 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "inverse-on-surface": "#7ca784",
+        surface: "#deffe1",
+        "primary-fixed": "#7ffd78",
+        "on-tertiary-fixed": "#003d42",
+        background: "#deffe1",
+        "surface-container": "#bff5c8",
+        outline: "#578060",
+        "on-tertiary-container": "#005158",
+        "surface-dim": "#a2e4af",
+        "error-container": "#f95630",
+        "surface-container-lowest": "#ffffff",
+        "primary-container": "#7ffd78",
+        "on-error-container": "#520c00",
+        "inverse-primary": "#7ffd78",
+        "on-secondary-container": "#005f2f",
+        "tertiary-fixed-dim": "#00dbec",
+        "outline-variant": "#8cb794",
+        "on-tertiary-fixed-variant": "#005c63",
+        "on-secondary-fixed": "#004a23",
+        "secondary-fixed": "#89faa9",
+        "secondary-container": "#89faa9",
+        secondary: "#006a35",
+        "on-tertiary": "#d2faff",
+        "on-error": "#ffefec",
+        "on-surface-variant": "#3c6446",
+        primary: "#006b13",
+        "on-background": "#0d361c",
+        "surface-variant": "#adebb9",
+        "secondary-fixed-dim": "#7beb9c",
+        tertiary: "#00666e",
+        "on-secondary-fixed-variant": "#006a35",
+        "surface-tint": "#006b13",
+        "on-primary-container": "#006010",
+        "surface-bright": "#deffe1",
+        "inverse-surface": "#001205",
+        "on-primary-fixed": "#004b0a",
+        "surface-container-low": "#cbfdd2",
+        "primary-fixed-dim": "#71ee6c",
+        "on-primary-fixed-variant": "#006b13",
+        "tertiary-container": "#0deafc",
+        "on-secondary": "#cdffd4",
+        "on-surface": "#0d361c",
+        "surface-container-highest": "#adebb9",
+        "on-primary": "#d2ffc6",
+        "surface-container-high": "#b6f0c1",
+        error: "#b02500",
+        "tertiary-fixed": "#0deafc",
+        "tertiary-dim": "#005960",
+        "secondary-dim": "#005c2e",
+        "error-dim": "#b92902",
+        "primary-dim": "#005d0f"
+      },
+      fontFamily: {
+        headline: ["Manrope"],
+        body: ["Inter"],
+        label: ["Inter"],
+        display: "Manrope"
+      },
+      borderRadius: {
+        DEFAULT: "0.125rem",
+        lg: "0.25rem",
+        xl: "0.5rem",
+        full: "0.75rem"
+      }
+    }
+  },
+  plugins: [],
+}
